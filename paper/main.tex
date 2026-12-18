@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,graphicx,booktabs,microtype}
+\title{Testing near-perfect orbital alignment in Kepler triples with transit duration swaps}
+\author{Ronak Patel\\{\small Avon Labs}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test how closely the orbits of Kepler triples would have to align for their spacing to predict the middle transit duration. Exact circular geometry gives a three-point interpolation weight. The true weights beat exchanged weights in 48 of 94 matched pairs for each of two losses (one-sided Bonferroni-adjusted $p=0.9179$ each). On 93 pairs feasible under our detection model, we compare 47 absolute-loss wins with circular-orbit simulations. When all systems follow the model, a nominal 95\% confidence set excludes tested per-orbit tilt scales through $0.15^\circ$ and retains $0.20^\circ$ and above. The degree-scale mutual inclinations reported for Kepler predict low power and make this null result expected. The bound depends on the circular model and catalog selection.
+\end{abstract}
+
+\section{Data}
+The NASA Exoplanet Archive Q1--Q17 DR25 KOI activity table yields 4034 pipeline candidates on 3069 targets \cite{dr}. Of these targets, 219 have at least three candidates. We take the shortest three periods before applying quality cuts, so a failed event never promotes a more distant one. We require positive period $P$, first-to-last contact duration $T$, upper duration error and radius ratio $k<0.15$ with $k>0$, model signal-to-noise ratio $S\ge10$ per event and strictly increasing $x$ defined below. This leaves 198 triples. The unit of observation is a target. A triple can be part of a richer system, and undetected intervening orbits are possible.
+
+\section{Method}
+Write $P,T$ in days and take $a/R_\star=A P^{2/3}$ by Kepler's law for negligible companion mass. At orbital phase angle $\phi$ from conjunction, projection of a circular orbit gives squared sky separation in stellar radii
+\[
+ z^2=A^2P^{4/3}(c^2+(1-c^2)\sin^2\phi),\quad c=|\cos i|.
+\]
+At external contact $z=1+k$ and $|\phi|=\pi T/P$. Consequently
+\[
+ x=\frac{P^{4/3}}{(1+k)^2},\qquad
+ y=x\sin^2(\pi T/P)=\frac{A^{-2}-c^2 x}{1-c^2}.
+\]
+A common $A,c$ gives a straight line of nonpositive slope. Eliminating both parameters predicts
+\[
+ \widehat y_2=y_1+w(y_3-y_1),\qquad w=(x_2-x_1)/(x_3-x_1).
+\]
+For short transits, $\sin(\pi T/P)\simeq\pi T/P$, so
+\[
+ \left(\frac{T}{P^{1/3}}\right)^2 \simeq
+ \frac{(1+k)^2-b^2}{\pi^2 A^2(1-c^2)},\qquad b=A c P^{2/3}.
+\]
+Taking the inner to outer ratio of $T/P^{1/3}$ recovers the standard normalized duration ratio $\xi$ \cite{ste,lis,fang,fab}. We keep the exact sine for the swap. Equal sky inclinations suffice even when nodes differ. Conversely, two orbits separated by only $1^\circ$ can differ in projected inclination by much more than this test tolerates. We score interpolation for either slope sign to avoid selecting favorable endpoints. Thus a win alone would not establish physical consistency. Almost equal endpoint values, or similar weights, afford little discrimination.
+
+\section{Matched null and injection recovery}
+We standardize $\log(P_3/P_1)$ and $\log(\min S)$ by their sample means and population standard deviations. Repeatedly take the globally nearest remaining pair in Euclidean distance up to 0.75, breaking ties by ascending target order. This retains 188 targets. Median within-pair larger-to-smaller ratios are 1.0524 for span and 1.0318 for minimum signal. The median absolute weight difference is 0.0947.
+
+Only $w$ is exchanged. Each target retains its observed $y$ values, including their ordering, density scale and period normalization. For $r=1,2$ score
+\[
+ L_r(w)=\left|\frac{y_2-\widehat y_2}{(y_1+y_3)/2}\right|^r .
+\]
+A win means lower pair-average loss with the original assignment. We discard absolute differences at or below $10^{-12}$. Neither primary loss had any ties. Under independent fair assignment within pairs the win count is binomial with probability one half. We use upper tails, Bonferroni factor two at family level 0.05, and marginal two-sided 95\% Clopper--Pearson intervals under a common win probability. The test concerns win frequency, not mean loss. Matching approximates exchangeability. Because periods enter both axes, this is a conditional benchmark, not a generative null for orbital orientations.
+
+\paragraph{Selection model.}
+For injections use the innermost candidate's catalog stellar mass and radius in solar units, $A\simeq4.2083 M_\star^{1/3}/R_\star$ for day periods. Isotropic orientations make $c$ uniform on $[0,1]$. All three transit for $c<C=\min_j[(1+k_j)/(A P_j^{2/3})]$, with median $C=0.0322$. We condition on this geometry by drawing uniformly up to each target's $C$. Invert the contact relation for the ideal duration $T'$. For fixed depth and cadence in white noise, accumulated in-transit samples scale as $T'/P$, giving $S'=S\sqrt{T'/T}$. Require all six simulated signals in a pair to reach 10, then perturb each duration independently with Gaussian noise at its reported upper error scale. We retain observed periods and fitted radii.
+
+The auxiliary common-inclination experiment uses 4000 repeats per setting and drops pairs failing the signal cut. The main calibration below conditions on passing to compare the same pairs in every realization.
+
+\subsection{Inclination model and conditional sample}
+For an isotropic reference normal, draw each orbital tilt independently from a Rayleigh law with scale $\sigma$ and a uniform azimuth. Near edge-on, before selection, $\sigma$ is approximately the standard deviation of each signed sky-inclination offset. The pairwise mutual angle has approximate Rayleigh scale $\sqrt{2}\sigma$ by differencing independent tangent vectors. Detection changes both distributions. The median $R_\star/a$ in angular units is $4.84^\circ$, $2.95^\circ$ and $1.80^\circ$ from inner to outer orbit. Even small tilt offsets can therefore substantially change the outer chord.
+
+For $h=(1+k)R_\star/a$ and $\psi=\pi (T/P)(10/S)^2$, the duration threshold implies
+\[
+ c^2 \le (h^2-\sin^2\psi)/\cos^2\psi .
+\]
+KIC 8613535 alone has a negative limit for one or more events. Its central circular transit would be too short under the adopted stellar scale. Removing its entire pair leaves 93 pairs and 47 observed absolute-loss wins. For each triple draw the signed cosine of the most restricted orbit uniformly within its limits. Rotate back to the reference normal using the same tilt law, then forward to the other two normals. Isotropy and a kernel depending only on the angle between normals make the reverse conditional law identical. Redraw the whole triple until all limits hold. Add duration noise only after selection.
+
+\subsection{Recovery and model exclusion}
+At each of 55 grid points we run 10,000 trials. With probability $f$ per pair, replace both triples by independent conditional draws using their actual weights. Otherwise retain their durations and randomly flip the two weights with probability one half. Trials share draws across $f$. Recovery means either of the two upper-tail tests rejects after Bonferroni correction. Random assignment at $f=0$ checks implementation only.
+
+Separately, we invert the lower tail of one statistic, the absolute-loss win count $W$. For each candidate model compute
+\[
+ p_{\rm low}=\frac{1+\#\{W_{\rm sim}\le47\}}{10001}.
+\]
+A model predicting too many wins is excluded when $p_{\rm low}\le0.05$. This post hoc calibration gives a nominal 95\% confidence set on the discrete model grid. Coverage concerns inclusion of the single generating point, so inversion does not scan for the smallest discovery probability. We make no simultaneous claims about multiple populations or continuous thresholds. The calibration treats stellar estimates, noise scales and signal normalization as fixed. For mixtures, $f$ is a pair replacement probability among selected targets.
+
+\section{Results}
+In 125 of 188 targets $y_1>y_3$. This tendency does not guarantee that the middle point follows the line. Both losses give 48 wins in 94 pairs, one-sided $p=0.4590$ and adjusted $p=0.9179$ each. For each, the marginal interval is 0.4054--0.6152. Mean absolute loss is 0.27858 with actual weights and 0.28501 after exchange. Mean squared loss is 0.19959 and 0.19860 respectively. The direction of the small mean difference depends on loss.
+
+\paragraph{Conditional bound.}
+At $f=1$ the excluded grid points are $0,0.05,0.10,0.15^\circ$. At $0.15^\circ$ and $0.20^\circ$ the respective lower tails are 0.0361 and 0.0599, with exact 95\% Monte Carlo intervals 0.0324--0.0398 and 0.0552--0.0646. At $f=0.75$ only $0$ and $0.05^\circ$ are excluded. All smaller tested replacement probabilities remain compatible. The auxiliary experiment dropping failed pairs gives 86.9\% recovery at zero tilt and full replacement, compared with 89.45\% conditioning on detection.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$\sigma$ (deg) & Mean $W/93$ & Recovery & 95\% interval & $p_{\rm low}$\\
+\midrule
+\input gridrows.tex 
+\bottomrule
+\end{tabular}
+
+\smallskip
+Full replacement. Intervals quantify binomial simulation uncertainty in recovery.
+\end{center}
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{grid.png}
+
+\small Each row represents one tested tilt scale. Outlined cells fall outside the conditional confidence set. High recovery and low model compatibility answer different questions.
+\end{center}
+
+\paragraph{Why a null is expected.}
+The $1.0$--$2.2^\circ$ mutual-inclination modes reported by Fabrycky et al.\ \cite{fab} correspond approximately to $\sigma=0.7$--$1.6^\circ$ under our independent tilt convention before selection. At $0.70^\circ$ and $1.50^\circ$, even full replacement gives only 10.25\% and 4.34\% power. Thus the observed result is typical at the scales suggested by earlier work. The conversion is illustrative given differences in samples and inclination models.
+
+\section{Limitations and systematics}
+We retained whole original pairs for three descriptive checks, with no further significance claims. Requiring DR25 score at least 0.9 and difference-image versus out-of-transit centroid separation below three reported errors for every event gives 27 of 52 wins for each loss. Requiring all archive dispositions confirmed gives 36 and 37 wins out of 70, and requiring $S\ge15$ gives 34 and 36 out of 65, in absolute then squared order. Centroid cuts cannot exclude unresolved blends. Confirmation is selective.
+
+As a placebo we pair the shortest span with the longest and continue inward. Both losses give 44 wins in 94 pairs. This checks sensitivity to the matching rule without establishing exchangeability. For a nonpositive slope fit we pool inverted endpoint values at their mean before scoring, the least-squares projection onto ordered endpoints. This leaves 79 informative pairs with 40 and 41 wins respectively. Both checks are descriptive.
+
+At fixed chord the eccentric speed factor on duration is approximately $\sqrt{1-e^2}/(1+e\sin\omega)$, giving roughly $5\%$ shifts for $e=0.05$ at extreme orientations. Eccentric speeds, timing variations, grazing fits and correlated radius and duration errors can mask interpolation. Matching does not balance every middle period or stellar property. Catalog signal scaling neglects limb darkening, correlated noise, gaps and vetting. Injecting after selection and requiring both targets to pass differs from redoing the survey. The randomized baseline tests the calculation under imposed exchangeability only. The model exclusions cannot be interpreted as occurrence limits or an unconditional measurement of mutual inclination.
+
+
+\section{Prior art}
+Steffen et al.\ \cite{ste} and Lissauer et al.\ \cite{lis} applied duration comparisons to Kepler multis. Fang \& Margot \cite{fang} modeled multiplicities and normalized duration ratios, finding most orbits within a few degrees of a reference plane. Fabrycky et al.\ \cite{fab} used impact parameter ordering and adjacent ratios to constrain mutual inclinations. Our contribution is the matched swap of an exact three-point weight and its conditional sensitivity bound. The underlying chord physics is established.
+Kipping et al.\ \cite{map} use shared stellar density to constrain eccentricity. He et al.\ \cite{he} include duration ratios in forward population modeling. Our comparison isolates the extra information in the middle interpolation weight after retaining all three transformed durations. It cannot replace those broader inferences.
+
+\section{Data availability}
+The accompanying files contain the NASA Exoplanet Archive response, query and timestamps, matched targets, simulation summaries and executable analysis. We acknowledge the NASA Exoplanet Archive, operated by Caltech under contract with NASA, and the Kepler mission.
+
+\begin{thebibliography}{9}
+\bibitem{dr} Thompson, S. E., et al. 2018, ApJS, 235, 38, arXiv:1710.06758.
+\bibitem{ste} Steffen, J. H., et al. 2010, ApJ, 725, 1226, arXiv:1006.2763.
+\bibitem{lis} Lissauer, J. J., et al. 2011b, ApJS, 197, 8, arXiv:1102.0543.
+\bibitem{fang} Fang, J., \& Margot, J.-L. 2012, ApJ, 761, 92, arXiv:1207.5250.
+\bibitem{fab} Fabrycky, D. C., et al. 2014, ApJ, 790, 146, arXiv:1202.6328.
+\bibitem{map} Kipping, D. M., et al. 2012, MNRAS, 421, 1166, arXiv:1112.2700.
+\bibitem{he} He, M. Y., Ford, E. B., \& Ragozzine, D. 2019, MNRAS, 490, 4575, arXiv:1907.07773.
+\end{thebibliography}
+\end{document}

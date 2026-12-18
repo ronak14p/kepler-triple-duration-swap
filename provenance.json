@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "method": "GET",
+  "params": {
+    "query": "select kepid,kepoi_name,koi_pdisposition,koi_disposition,koi_score,koi_period,koi_duration,koi_duration_err1,koi_duration_err2,koi_ror,koi_model_snr,koi_dicco_msky,koi_dicco_msky_err,koi_srad,koi_smass from q1_q17_dr25_koi where koi_pdisposition='CANDIDATE' order by kepid,koi_period",
+    "format": "csv"
+  },
+  "start": "2026-12-18T20:35:40.880453+00:00",
+  "finish": "2026-12-18T20:35:42.406530+00:00",
+  "rows": 4034,
+  "sha256": "c1dcc6f0b481878cb5e026591935b9a0d64b356262577ae7bafe7f279a5f0569",
+  "catalog": "Kepler Q1-Q17 DR25 original KOI activity table",
+  "reference": "https://arxiv.org/abs/1710.06758"
+}
